@@ -24,12 +24,18 @@ El endpoint a monitorear corresponde a una máquina virtual con sistema operativ
 Para la recepción de eventos de la máquina windows en el EDR se debe instalar un agente en la máquina. para ello se debe ir a la opción de "claves de instalación", crear una nueva clave de instalación y posteriormente ir a la opción de "lista de sensores" para crear un nuevo sensor clickeando en la opción que se muestra en la Figura 2.
 
 <div align="center">
-  <img src="lista-sensores-agregar-sensor.png" alt="Lista de sensores de LimaCharlie con el botón Agregar sensor resaltado" width="900">
+  <img src="images/lista-sensores-agregar-sensor.png" alt="Lista de sensores de LimaCharlie con el botón Agregar sensor resaltado" width="900">
   <br>
   <em>Figura 2. Opción «Agregar sensor» en la lista de sensores</em>
 </div>
 
 Al hacer click en dicha opción, se debe seleccionar el sistema operativo del endpoint (windows en este caso) y seleccionar la clave de instalación creada anteriormente. Luego de eso se debe ejecutar el comando en powershell que se mostrará en el paso 3.
+
+<div align="center">
+  <img src="instalar-sensor-copiar-comando.png" alt="Instalación de un sensor de Windows en LimaCharlie con el botón Copiar comando resaltado" width="900">
+  <br>
+  <em>Figura 3. Comando de instalación del sensor en PowerShell</em>
+</div>
 
 
 
