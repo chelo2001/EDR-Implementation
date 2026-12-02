@@ -44,6 +44,10 @@ En este caso, se utilizará una herramienta en el endpoint con el fin de simular
 
 Para poder descargarla y ejecutarla, es necesario desactivar previamente la protección en tiempo real de Windows Defender en la máquina virtual, ya que el antivirus identifica esta herramienta como software potencialmente malicioso y bloquea su ejecución.
 
+Una vez instalada la herramienta y ejecutada en powershell como administrador, es posible visualizar el siguiente evento en el EDR.
+
+
+
 
 
 
