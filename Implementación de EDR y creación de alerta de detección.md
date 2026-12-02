@@ -40,11 +40,25 @@ Al hacer click en dicha opción, se debe seleccionar el sistema operativo del en
 Una vez hecho esto, se tendría que poder ver el sensor en la lista de sensores y recibir correctamente los eventos generados en la máquina windows.
 
 # Creación de regla de detección de uso de herramienta de hacking
+
+## Visualización de eventos generados por la herramienta
 En este caso, se utilizará una herramienta en el endpoint con el fin de simular un ciberataque. La herramienta seleccionada es [LaZagne](https://github.com/AlessandroZ/LaZagne), una aplicación de código abierto diseñada para recuperar credenciales almacenadas localmente en el sistema, cuyo código fuente y ejecutables pueden obtenerse desde su repositorio oficial en GitHub.
 
 Para poder descargarla y ejecutarla, es necesario desactivar previamente la protección en tiempo real de Windows Defender en la máquina virtual, ya que el antivirus identifica esta herramienta como software potencialmente malicioso y bloquea su ejecución.
 
 Una vez instalada la herramienta y ejecutada en powershell como administrador, es posible visualizar el siguiente evento en el EDR.
+
+<div align="center">
+  <img src="images/cronologia-eventos-lazagne.png" alt="Cronología de LimaCharlie con los eventos de LaZagne.exe resaltados" width="900">
+  <br>
+  <em>Figura 4. Eventos de ejecución de LaZagne.exe registrados en la cronología del sensor</em>
+</div>
+
+En la imagen se observan los eventos generados durante la ejecución de la herramienta LaZagne. Además de los eventos asociados al propio proceso `LaZagne.exe`, se aprecian procesos `cmd.exe` que invocan `reg.exe` mediante el comando `reg save`. Este mecanismo es generado por la herramienta y permite exportar a archivos claves del registro de Windows almacenadas en disco, a partir de las cuales es posible extraer los hashes de las cuentas locales del equipo.
+
+## 
+
+
 
 
 
