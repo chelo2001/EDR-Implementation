@@ -29,14 +29,20 @@ Para la recepción de eventos de la máquina windows en el EDR se debe instalar 
   <em>Figura 2. Opción «Agregar sensor» en la lista de sensores</em>
 </div>
 
-Al hacer click en dicha opción, se debe seleccionar el sistema operativo del endpoint (windows en este caso) y seleccionar la clave de instalación creada anteriormente. Luego de eso se debe ejecutar el comando en powershell que se mostrará en el paso 3.
+Al hacer click en dicha opción, se debe seleccionar el sistema operativo del endpoint (windows en este caso) y seleccionar la clave de instalación creada anteriormente. Luego de eso se debe ejecutar el comando en powershell que se mostrará en el paso 3 en el endpoint.
 
 <div align="center">
-  <img src="instalar-sensor-copiar-comando.png" alt="Instalación de un sensor de Windows en LimaCharlie con el botón Copiar comando resaltado" width="900">
+  <img src="images/instalar-sensor-copiar-comando.png" alt="Instalación de un sensor de Windows en LimaCharlie con el botón Copiar comando resaltado" width="900">
   <br>
   <em>Figura 3. Comando de instalación del sensor en PowerShell</em>
 </div>
 
+Una vez hecho esto, se tendría que poder ver el sensor en la lista de sensores y recibir correctamente los eventos generados en la máquina windows.
+
+# Creación de regla de detección de uso de herramienta de hacking
+En este caso, se utilizará una herramienta en el endpoint con el fin de simular un ciberataque. La herramienta seleccionada es [LaZagne](https://github.com/AlessandroZ/LaZagne), una aplicación de código abierto diseñada para recuperar credenciales almacenadas localmente en el sistema, cuyo código fuente y ejecutables pueden obtenerse desde su repositorio oficial en GitHub.
+
+Para poder descargarla y ejecutarla, es necesario desactivar previamente la protección en tiempo real de Windows Defender en la máquina virtual, ya que el antivirus identifica esta herramienta como software potencialmente malicioso y bloquea su ejecución.
 
 
 
