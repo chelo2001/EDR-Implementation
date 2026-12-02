@@ -38,4 +38,10 @@ En este caso se implementará la solución EDR basada en la nube llamada "LimaCh
 # Diagrama de flujo de trabajo
 La figura 1 ilustra el diagrama de flujo que seguirá la solución al detectar una alerta.
 
+<div align="center">
+  <img src="images/flujo-aislamiento-edr.png" alt="Flujo de respuesta automatizada ante detección de HackTool" width="700">
+  <br>
+  <em>Figura 1. Flujo de aislamiento automatizado con LimaCharlie y Tines</em>
+</div>
+
 
