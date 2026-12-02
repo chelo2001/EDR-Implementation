@@ -14,15 +14,14 @@ El endpoint a monitorear corresponde a una máquina virtual con sistema operativ
 
 | Componente | Especificación |
 |---|---|
-| Sistema operativo | Windows 10 (versión/edición: _____) |
-| Hipervisor | Oracle VM VirtualBox (versión: _____) |
-| Procesador (vCPU) | _____ núcleos |
-| Memoria RAM | _____ GB |
-| Memoria de video | _____ MB |
-| Almacenamiento | _____ GB (disco virtual, formato: VDI) |
-| Adaptador de red | _____ (NAT / Adaptador puente / Red interna) |
-| Controlador gráfico | _____ (VBoxSVGA / VMSVGA / VBoxVGA) |
-| Firmware | _____ (BIOS / UEFI) |
+| Sistema operativo | Windows 10 |
+| Procesador (vCPU) | 2 núcleos |
+| Memoria RAM | 8 GB |
+| Almacenamiento | 50 GB (disco virtual, formato: VDI) |
+| Adaptador de red | Adaptador puente |
+
+## Implementación del agente
+Para la recepción de eventos de la máquina windows en el EDR se debe instalar un agente en la máquina. para ello se debe ir a la opción de 
 
 
 
