@@ -33,8 +33,9 @@ Un EDR reduce el tiempo entre que un atacante entra y que el equipo de seguridad
 
 Ejemplos de soluciones de esta categoría: LimaCharlie, CrowdStrike Falcon, SentinelOne y Microsoft Defender for Endpoint.
 
-## Conceptos relacionados
+En este caso se implementará la solución EDR basada en la nube llamada "LimaCharlie", la cual se puede utilizar com EDR o SIEM.
 
-- **XDR (Extended Detection and Response):** amplía la visibilidad más allá del endpoint, incorporando correo, red y nube.
-- **MDR (Managed Detection and Response):** servicio en el que un equipo externo opera el EDR en nombre de la organización.
-- **SOAR (Security Orchestration, Automation and Response):** plataformas que automatizan la respuesta a incidentes coordinando varias herramientas.
+# Diagrama de flujo de trabajo
+La figura 1 ilustra el diagrama de flujo que seguirá la solución al detectar una alerta.
+
+
