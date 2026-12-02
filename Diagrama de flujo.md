@@ -44,4 +44,8 @@ La figura 1 ilustra el diagrama de flujo que seguirá la solución al detectar u
   <em>Figura 1. Flujo de aislamiento automatizado con LimaCharlie y Tines</em>
 </div>
 
+Como se observa en el diagrama de flujo de la Figura 1, al detectar el uso de una herramienta ofensiva en el *endpoint* —en este caso, LaZagne—, la plataforma genera una alerta de detección y la envía a **Tines**, una herramienta de orquestación y automatización de flujos de trabajo (SOAR). A través de este flujo, el sistema notifica la alerta por correo electrónico y mediante **Slack** (plataforma de mensajería corporativa), solicitando al analista o usuario responsable que confirme si desea aislar el equipo de la red.
+
+* **Respuesta afirmativa ("sí"):** Se ejecuta el aislamiento de red del *endpoint* afectado y se envía una notificación confirmando que el equipo ha sido aislado.
+* **Respuesta negativa ("no"):** Se omite el aislamiento de red y se envía un aviso indicando que el equipo permanece conectado, con la recomendación de realizar una investigación a la brevedad.
 
