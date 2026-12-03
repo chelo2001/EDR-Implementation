@@ -54,9 +54,12 @@ Una vez instalada la herramienta y ejecutada en powershell como administrador, e
   <em>Figura 4. Eventos de ejecución de LaZagne.exe registrados en la cronología del sensor</em>
 </div>
 
-En la imagen se observan los eventos generados durante la ejecución de la herramienta LaZagne. Además de los eventos asociados al propio proceso `LaZagne.exe`, se aprecian procesos `cmd.exe` que invocan `reg.exe` mediante el comando `reg save`. Este mecanismo es generado por la herramienta y permite exportar a archivos claves del registro de Windows almacenadas en disco, a partir de las cuales es posible extraer los hashes de las cuentas locales del equipo.
+En la imagen se observan los eventos generados durante la ejecución de la herramienta LaZagne. Además de los eventos asociados al propio proceso `LaZagne.exe`, se aprecian procesos`cmd.exe` que invocan `reg.exe` mediante el comando `reg save`. Este mecanismo es generado por la herramienta y permite exportar a archivos claves del registro de Windows almacenadas en disco, a partir de las cuales es posible extraer los hashes de las cuentas locales del equipo.
 
-## 
+## Creación de regla de detección
+Para crear una regla que detecté el uso de la herramienta LAZagne en el endpoint, se debe configurar una nueva regla seleccionando "añadir regla" en la sección de reglas D&R como se muestra en la Figura 4.
+
+
 
 
 
