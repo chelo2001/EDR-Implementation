@@ -232,6 +232,12 @@ Lo que hace que el EDR genere una alerta de detección.
 
 Es posible probar antes si la regla creada funcionará correctamente haciendo click en "probar regla" como se muestra en la Figura 7. 
 
+<div align="center">
+  <img src="regla-probar-regla.png" alt="Editor de la regla MyDFIR-Lazagne-SOAR-EDR en LimaCharlie con el botón Probar regla resaltado" width="900">
+  <br>
+  <em>Figura 7. Opción «Probar regla» en el editor de reglas de Detección y Respuesta</em>
+</div>
+
 
 
 
