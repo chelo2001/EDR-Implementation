@@ -143,6 +143,58 @@ En este apartado se deben configurar los bloques de detección y respuesta para 
 
 </div>
 
+En este caso se puede configurar una regla que detecte cuando el FILE PATH de un evento termine en Lazagne.exe y además se puede añadir una condición de activación para cuando el HASH coincida (lo que hará que se detecte el evento de forma definitiva, pues el valor hash siempre será el mismo aunque se renombre el ejecutable de la herramienta). Por tanto, el bloque de detección quedaría de la siguiente manera;
+
+<div align="center">
+
+<table>
+<tr>
+<td>
+
+```yaml
+events:
+  - NEW_PROCESS
+  - EXISTING_PROCESS
+op: and
+rules:
+  - op: is windows
+  - op: or
+    rules:
+      - case sensitive: false
+        op: ends with
+        path: event/FILE_PATH
+        value: lazagne.exe
+      - case sensitive: false
+        op: ends with
+        path: event/COMMAND_LINE
+        value: all
+      - case sensitive: false
+        op: contains
+        path: event/COMMAND_LINE
+        value: lazagne
+      - case sensitive: false
+        op: is
+        path: event/HASH
+        value: dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84007d5268
+```
+
+</td>
+</tr>
+</table>
+
+<em>Lógica de detección de la regla MyDFIR-Lazagne-SOAR-EDR</em>
+
+</div>
+
+En este caso se agregaron las siguientes condiciones en la regla:
+
+| N.º | Campo (`path`) | Operador (`op`) | Valor (`value`) | Distingue mayúsculas | Qué detecta |
+|---|---|---|---|---|---|
+| 1 | `event/FILE_PATH` | `ends with` | `lazagne.exe` | No | Ejecutable con el nombre original, desde cualquier carpeta |
+| 2 | `event/COMMAND_LINE` | `ends with` | `all` | No | Ejecuciones con el argumento final `all`, que lanza todos los módulos de LaZagne |
+| 3 | `event/COMMAND_LINE` | `contains` | `lazagne` | No | Ejecuciones donde el nombre aparece en la ruta o en los argumentos |
+| 4 | `event/HASH` | `is` | `dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84007d5268` | No | Ese binario exacto, aunque lo renombren |
+
 
 
 
