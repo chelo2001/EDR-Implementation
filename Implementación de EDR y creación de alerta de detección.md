@@ -59,6 +59,15 @@ En la imagen se observan los eventos generados durante la ejecución de la herra
 ## Creación de regla de detección
 Para crear una regla que detecté el uso de la herramienta LAZagne en el endpoint, se debe configurar una nueva regla seleccionando "añadir regla" en la sección de reglas D&R como se muestra en la Figura 4.
 
+<div align="center">
+  <img src="images/reglas-dr-anadir-regla.png" alt="Reglas de Detección y Respuesta de LimaCharlie con el botón Añadir regla resaltado" width="900">
+  <br>
+  <em>Figura 4. Opción «Añadir regla» en las reglas de Detección y Respuesta</em>
+</div>
+
+Al hacer click, se verá una pestaña como la que se muestra en la figura 5. 
+
+
 
 
 
