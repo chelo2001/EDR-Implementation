@@ -195,6 +195,45 @@ En este caso se agregaron las siguientes condiciones en la regla:
 | 3 | `event/COMMAND_LINE` | `contains` | `lazagne` | No | Ejecuciones donde el nombre aparece en la ruta o en los argumentos |
 | 4 | `event/HASH` | `is` | `dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84007d5268` | No | Ese binario exacto, aunque lo renombren |
 
+Y para el bloque de respuesta se configuró lo siguiente;
+
+<div align="center">
+
+<table>
+<tr>
+<td>
+
+```yaml
+- action: report
+  metadata:
+    author: MyDFIR
+    description: Detects LAZagne tool
+    false_positives:
+      - Unlikely
+    level: medium
+    references:
+      - https://github.com/AlessandroZ/LaZagne
+    tags:
+      - attack.credential_access
+  name: MyDFIR-Hacktool_LAZagne
+```
+
+</td>
+</tr>
+</table>
+
+<em>Acción de respuesta de la regla MyDFIR-Lazagne-SOAR-EDR</em>
+
+</div>
+
+Lo que hace que el EDR genere una alerta de detección.
+
+## Prueba de la regla creada
+
+Es posible probar antes si la regla creada funcionará correctamente haciendo click en "probar regla" como se muestra en la Figura 7. 
+
+
+
 
 
 
