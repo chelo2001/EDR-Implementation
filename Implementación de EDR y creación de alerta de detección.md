@@ -1,7 +1,7 @@
 # Implementación de EDR
 
 ## Inicialización de EDR
-Para implementar la solución de EDR de LimaCharlie, primero se debe ir a la siguiente URL <https://limacharlie.io> y registrarse con cualquiera de las opciones de registro. una vez creada una cuenta, se debe iniciar sesión y crear una compañía para obtener acceso al EDR. Una vez dentro, se debería ver algo así.
+Para implementar la solución de EDR de LimaCharlie, primero se debe ir a la siguiente URL <https://limacharlie.io> y registrarse con cualquiera de las opciones de registro. Una vez creada una cuenta, se debe iniciar sesión y crear una compañía para obtener acceso al EDR. Una vez dentro, se debería ver algo así.
 
 <div align="center">
   <img src="images/panel-limacharlie.png" alt="Panel de LimaCharlie: primeros pasos y detecciones" width="900">
@@ -9,7 +9,7 @@ Para implementar la solución de EDR de LimaCharlie, primero se debe ir a la sig
   <em>Figura 1. Panel principal de LimaCharlie</em>
 </div>
 
-## Configuración de la máquina windows
+## Configuración de la máquina Windows
 El endpoint a monitorear corresponde a una máquina virtual con sistema operativo Windows 10, ejecutada sobre Oracle VM VirtualBox. A continuación, se detallan las características de hardware virtual asignadas a dicha máquina:
 
 | Componente | Especificación |
@@ -21,7 +21,7 @@ El endpoint a monitorear corresponde a una máquina virtual con sistema operativ
 | Adaptador de red | Adaptador puente |
 
 ## Implementación del agente
-Para la recepción de eventos de la máquina windows en el EDR se debe instalar un agente en la máquina. para ello se debe ir a la opción de "claves de instalación", crear una nueva clave de instalación y posteriormente ir a la opción de "lista de sensores" para crear un nuevo sensor clickeando en la opción que se muestra en la Figura 2.
+Para la recepción de eventos de la máquina Windows en el EDR se debe instalar un agente en la máquina. Para ello se debe ir a la opción de "claves de instalación", crear una nueva clave de instalación y posteriormente ir a la opción de "lista de sensores" para crear un nuevo sensor haciendo clic en la opción que se muestra en la Figura 2.
 
 <div align="center">
   <img src="images/lista-sensores-agregar-sensor.png" alt="Lista de sensores de LimaCharlie con el botón Agregar sensor resaltado" width="900">
@@ -29,7 +29,7 @@ Para la recepción de eventos de la máquina windows en el EDR se debe instalar 
   <em>Figura 2. Opción «Agregar sensor» en la lista de sensores</em>
 </div>
 
-Al hacer click en dicha opción, se debe seleccionar el sistema operativo del endpoint (windows en este caso) y seleccionar la clave de instalación creada anteriormente. Luego de eso se debe ejecutar el comando en powershell que se mostrará en el paso 3 en el endpoint.
+Al hacer clic en dicha opción, se debe seleccionar el sistema operativo del endpoint (Windows en este caso) y seleccionar la clave de instalación creada anteriormente. Luego de eso se debe ejecutar en el endpoint el comando en PowerShell que se mostrará en el paso 3, como se muestra en la Figura 3.
 
 <div align="center">
   <img src="images/instalar-sensor-copiar-comando.png" alt="Instalación de un sensor de Windows en LimaCharlie con el botón Copiar comando resaltado" width="900">
@@ -37,7 +37,7 @@ Al hacer click en dicha opción, se debe seleccionar el sistema operativo del en
   <em>Figura 3. Comando de instalación del sensor en PowerShell</em>
 </div>
 
-Una vez hecho esto, se tendría que poder ver el sensor en la lista de sensores y recibir correctamente los eventos generados en la máquina windows.
+Una vez hecho esto, se tendría que poder ver el sensor en la lista de sensores y recibir correctamente los eventos generados en la máquina Windows.
 
 # Creación de regla de detección de uso de herramienta de hacking
 
@@ -46,7 +46,7 @@ En este caso, se utilizará una herramienta en el endpoint con el fin de simular
 
 Para poder descargarla y ejecutarla, es necesario desactivar previamente la protección en tiempo real de Windows Defender en la máquina virtual, ya que el antivirus identifica esta herramienta como software potencialmente malicioso y bloquea su ejecución.
 
-Una vez instalada la herramienta y ejecutada en powershell como administrador, es posible visualizar el siguiente evento en el EDR.
+Una vez descargada la herramienta y ejecutada en PowerShell como administrador, es posible visualizar los eventos asociados en el EDR, como se muestra en la Figura 4.
 
 <div align="center">
   <img src="images/cronologia-eventos-lazagne.png" alt="Cronología de LimaCharlie con los eventos de LaZagne.exe resaltados" width="900">
@@ -54,26 +54,26 @@ Una vez instalada la herramienta y ejecutada en powershell como administrador, e
   <em>Figura 4. Eventos de ejecución de LaZagne.exe registrados en la cronología del sensor</em>
 </div>
 
-En la imagen se observan los eventos generados durante la ejecución de la herramienta LaZagne. Además de los eventos asociados al propio proceso `LaZagne.exe`, se aprecian procesos`cmd.exe` que invocan `reg.exe` mediante el comando `reg save`. Este mecanismo es generado por la herramienta y permite exportar a archivos claves del registro de Windows almacenadas en disco, a partir de las cuales es posible extraer los hashes de las cuentas locales del equipo.
+En la imagen se observan los eventos generados durante la ejecución de la herramienta LaZagne. Además de los eventos asociados al propio proceso `LaZagne.exe`, se aprecian procesos `cmd.exe` que invocan `reg.exe` mediante el comando `reg save`. Este mecanismo es utilizado por la herramienta y permite exportar a archivos claves del registro de Windows almacenadas en disco, a partir de las cuales es posible extraer los hashes de las cuentas locales del equipo.
 
 ## Creación de regla de detección
-Para crear una regla que detecté el uso de la herramienta LAZagne en el endpoint, se debe configurar una nueva regla seleccionando "añadir regla" en la sección de reglas D&R como se muestra en la Figura 4.
+Para crear una regla que detecte el uso de la herramienta LaZagne en el endpoint, se debe configurar una nueva regla seleccionando "añadir regla" en la sección de reglas D&R, como se muestra en la Figura 5.
 
 <div align="center">
   <img src="images/reglas-dr-anadir-regla.png" alt="Reglas de Detección y Respuesta de LimaCharlie con el botón Añadir regla resaltado" width="900">
   <br>
-  <em>Figura 4. Opción «Añadir regla» en las reglas de Detección y Respuesta</em>
+  <em>Figura 5. Opción «Añadir regla» en las reglas de Detección y Respuesta</em>
 </div>
 
-Al hacer click, se verá una pestaña como la que se muestra en la figura 5. 
+Al hacer clic, se verá una pestaña como la que se muestra en la Figura 6.
 
 <div align="center">
   <img src="images/regla-deteccion-respuesta.png" alt="Regla MyDFIR-Lazagne-SOAR-EDR en LimaCharlie con las secciones Detectar y Respuesta resaltadas" width="900">
   <br>
-  <em>Figura 5. Secciones de detección y respuesta de la regla MyDFIR-Lazagne-SOAR-EDR</em>
+  <em>Figura 6. Secciones de detección y respuesta de la regla MyDFIR-Lazagne-SOAR-EDR</em>
 </div>
 
-En este apartado se deben configurar los bloques de detección y respuesta para crear la regla. En el bloque de detección se ingresan las condiciones para que la regla se active y en el bloque de respuesta lo que debe hacer el EDR al cumplirse las condiciones de detección. Para saber qué información ingresar en el bloque detección, se puede ir al registro de eventos en el edr y visualizar la información que genera el evento cuando se ejecuta la herramienta. La información de evento relaciona a la ejecución de la herramienta es la siguiente:
+En este apartado se deben configurar los bloques de detección y respuesta para crear la regla. En el bloque de detección se ingresan las condiciones para que la regla se active y en el bloque de respuesta lo que debe hacer el EDR al cumplirse las condiciones de detección. Para saber qué información ingresar en el bloque de detección, se puede ir al registro de eventos en el EDR y visualizar la información que genera el evento cuando se ejecuta la herramienta. La información del evento relacionado con la ejecución de la herramienta es la siguiente:
 
 <div align="center">
 
@@ -143,7 +143,7 @@ En este apartado se deben configurar los bloques de detección y respuesta para 
 
 </div>
 
-En este caso se puede configurar una regla que detecte cuando el FILE PATH de un evento termine en Lazagne.exe y además se puede añadir una condición de activación para cuando el HASH coincida (lo que hará que se detecte el evento de forma definitiva, pues el valor hash siempre será el mismo aunque se renombre el ejecutable de la herramienta). Por tanto, el bloque de detección quedaría de la siguiente manera;
+En este caso se puede configurar una regla que detecte cuando el `FILE_PATH` de un evento termine en `lazagne.exe` y, además, se puede añadir una condición de activación para cuando el `HASH` coincida (lo que hará que se detecte el evento de forma definitiva, pues el valor hash siempre será el mismo aunque se renombre el ejecutable de la herramienta). Por tanto, el bloque de detección quedaría de la siguiente manera:
 
 <div align="center">
 
@@ -195,7 +195,7 @@ En este caso se agregaron las siguientes condiciones en la regla:
 | 3 | `event/COMMAND_LINE` | `contains` | `lazagne` | No | Ejecuciones donde el nombre aparece en la ruta o en los argumentos |
 | 4 | `event/HASH` | `is` | `dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84007d5268` | No | Ese binario exacto, aunque lo renombren |
 
-Y para el bloque de respuesta se configuró lo siguiente;
+Y para el bloque de respuesta se configuró lo siguiente:
 
 <div align="center">
 
@@ -226,11 +226,11 @@ Y para el bloque de respuesta se configuró lo siguiente;
 
 </div>
 
-Lo que hace que el EDR genere una alerta de detección.
+Esta configuración hace que el EDR genere una alerta de detección.
 
 ## Prueba de la regla creada
 
-Es posible probar antes si la regla creada funcionará correctamente haciendo click en "probar regla" como se muestra en la Figura 7. 
+Es posible probar antes si la regla creada funcionará correctamente haciendo clic en "probar regla", como se muestra en la Figura 7.
 
 <div align="center">
   <img src="images/regla-probar-regla.png" alt="Editor de la regla MyDFIR-Lazagne-SOAR-EDR en LimaCharlie con el botón Probar regla resaltado" width="900">
@@ -238,7 +238,7 @@ Es posible probar antes si la regla creada funcionará correctamente haciendo cl
   <em>Figura 7. Opción «Probar regla» en el editor de reglas de Detección y Respuesta</em>
 </div>
 
-Al hacer click en esa opción y pegar el evento asociado a la ejecución de la herramienta LAZagne para verificar si existen coincidencias en las condiciones configuradas. Tal como se ilustra en la figura 8.
+Al hacer clic en esa opción y pegar el evento asociado a la ejecución de la herramienta LaZagne, se verifica si existen coincidencias con las condiciones configuradas, tal como se ilustra en la Figura 8.
 
 <div align="center">
   <img src="images/probar-regla-coincidencia.png" alt="Prueba de la regla en LimaCharlie con el resultado Coincide resaltado" width="900">
@@ -246,14 +246,13 @@ Al hacer click en esa opción y pegar el evento asociado a la ejecución de la h
   <em>Figura 8. Resultado de la prueba: el evento de LaZagne.exe coincide con la regla</em>
 </div>
 
-Donde se puede apreciar que existen coincidencias con las condiciones de la regla creada. Ahora resta ver si se genera la alerta al ejecutar la herramienta en la máquina Windows. Para ello se ejecuta de nuevo la herramienta y se visualizan las detecciones en el EDR del sensor de la máquina windows. En donde se puede apreciar en la Figura 9 que efectivamente se detectó la ejecución de la herramienta.
+En el resultado se puede apreciar que existen coincidencias con las condiciones de la regla creada. Ahora resta ver si se genera la alerta al ejecutar la herramienta en la máquina Windows. Para ello se ejecuta de nuevo la herramienta y se visualizan las detecciones en el EDR del sensor de la máquina Windows, donde se puede apreciar en la Figura 9 que efectivamente se detectó la ejecución de la herramienta.
 
 <div align="center">
   <img src="images/detecciones-lazagne.png" alt="Detecciones de LimaCharlie generadas por la ejecución de LaZagne resaltadas" width="900">
   <br>
   <em>Figura 9. Detecciones generadas por la ejecución de LaZagne.exe</em>
 </div>
-
 
 
 
