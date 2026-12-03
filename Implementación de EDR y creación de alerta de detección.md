@@ -73,7 +73,76 @@ Al hacer click, se verá una pestaña como la que se muestra en la figura 5.
   <em>Figura 5. Secciones de detección y respuesta de la regla MyDFIR-Lazagne-SOAR-EDR</em>
 </div>
 
-En este apartado se deben configurar los bloques de detección y respuesta para crear la regla. En el bloque de detección se ingresan las condiciones para que la regla se active y en el bloque de respuesta lo que debe hacer el EDR al cumplirse las condiciones de detección. 
+En este apartado se deben configurar los bloques de detección y respuesta para crear la regla. En el bloque de detección se ingresan las condiciones para que la regla se active y en el bloque de respuesta lo que debe hacer el EDR al cumplirse las condiciones de detección. Para saber qué información ingresar en el bloque detección, se puede ir al registro de eventos en el edr y visualizar la información que genera el evento cuando se ejecuta la herramienta. La información de evento relaciona a la ejecución de la herramienta es la siguiente:
+
+<div align="center">
+
+<table>
+<tr>
+<td>
+
+```json
+{
+  "event": {
+    "BASE_ADDRESS": 140701676535808,
+    "COMMAND_LINE": "\"C:\\Users\\marcelo\\Downloads\\LaZagne.exe\"",
+    "FILE_IS_SIGNED": 0,
+    "FILE_PATH": "C:\\Users\\marcelo\\Downloads\\LaZagne.exe",
+    "HASH": "dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84007d5268",
+    "MEMORY_USAGE": 22573056,
+    "PARENT": {
+      "BASE_ADDRESS": 140701676535808,
+      "COMMAND_LINE": "\"C:\\Users\\marcelo\\Downloads\\LaZagne.exe\"",
+      "FILE_IS_SIGNED": 0,
+      "FILE_PATH": "C:\\Users\\marcelo\\Downloads\\LaZagne.exe",
+      "HASH": "dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84007d5268",
+      "MEMORY_USAGE": 5160960,
+      "PARENT_ATOM": "892afac29e067c2678ffbc076b0dd34a",
+      "PARENT_PROCESS_ID": 8404,
+      "PROCESS_ID": 10496,
+      "SECURITY_ID": "S-1-5-21-908584312-1124837520-1491705790-1000",
+      "THIS_ATOM": "0e3989cb2a99fa92d3261c496b10841c",
+      "THREADS": 3,
+      "TIMESTAMP": 1796244507862,
+      "USER_NAME": "WINDOWS10\\marcelo"
+    },
+    "PARENT_PROCESS_ID": 10496,
+    "PROCESS_ID": 2760,
+    "SECURITY_ID": "S-1-5-21-908584312-1124837520-1491705790-1000",
+    "THREADS": 3,
+    "USER_NAME": "WINDOWS10\\marcelo"
+  },
+  "routing": {
+    "arch": 2,
+    "did": "",
+    "event_id": "2cd6bb20-f13b-4b4a-8ab1-ac6a9f80c223",
+    "event_time": 1796244508108,
+    "event_type": "NEW_PROCESS",
+    "ext_ip": "186.189.97.178",
+    "hostname": "windows10",
+    "iid": "d588abc7-5efb-4aca-9f41-a8c672acae18",
+    "int_ip": "192.168.100.147",
+    "latency": 2788,
+    "moduleid": 2,
+    "oid": "955c7114-6eff-4a9c-895e-989a734d1b82",
+    "parent": "0e3989cb2a99fa92d3261c496b10841c",
+    "plat": 268435456,
+    "sid": "74bedda8-ad07-44b6-a750-fc95b4835584",
+    "tags": [],
+    "this": "926d67ccac1f9fa2793187fc6b10841d"
+  },
+  "ts": "2026-12-02 20:48:28"
+}
+```
+
+</td>
+</tr>
+</table>
+
+<em>Evento NEW_PROCESS de LaZagne.exe (PID 2760) registrado por el sensor de LimaCharlie</em>
+
+</div>
+
 
 
 
