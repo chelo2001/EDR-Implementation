@@ -67,6 +67,13 @@ Para crear una regla que detecté el uso de la herramienta LAZagne en el endpoin
 
 Al hacer click, se verá una pestaña como la que se muestra en la figura 5. 
 
+<div align="center">
+  <img src="images/regla-deteccion-respuesta.png" alt="Regla MyDFIR-Lazagne-SOAR-EDR en LimaCharlie con las secciones Detectar y Respuesta resaltadas" width="900">
+  <br>
+  <em>Figura 5. Secciones de detección y respuesta de la regla MyDFIR-Lazagne-SOAR-EDR</em>
+</div>
+
+En este apartado se deben configurar los bloques de detección y respuesta para crear la regla. En el bloque de detección se ingresan las condiciones para que la regla se active y en el bloque de respuesta lo que debe hacer el EDR al cumplirse las condiciones de detección. 
 
 
 
