@@ -241,13 +241,18 @@ Es posible probar antes si la regla creada funcionará correctamente haciendo cl
 Al hacer click en esa opción y pegar el evento asociado a la ejecución de la herramienta LAZagne para verificar si existen coincidencias en las condiciones configuradas. Tal como se ilustra en la figura 8.
 
 <div align="center">
-  <img src="probar-regla-coincidencia.png" alt="Prueba de la regla en LimaCharlie con el resultado Coincide resaltado" width="900">
+  <img src="images/probar-regla-coincidencia.png" alt="Prueba de la regla en LimaCharlie con el resultado Coincide resaltado" width="900">
   <br>
   <em>Figura 8. Resultado de la prueba: el evento de LaZagne.exe coincide con la regla</em>
 </div>
 
 Donde se puede apreciar que existen coincidencias con las condiciones de la regla creada. Ahora resta ver si se genera la alerta al ejecutar la herramienta en la máquina Windows. Para ello se ejecuta de nuevo la herramienta y se visualizan las detecciones en el EDR del sensor de la máquina windows. En donde se puede apreciar en la Figura 9 que efectivamente se detectó la ejecución de la herramienta.
 
+<div align="center">
+  <img src="images/detecciones-lazagne.png" alt="Detecciones de LimaCharlie generadas por la ejecución de LaZagne resaltadas" width="900">
+  <br>
+  <em>Figura 9. Detecciones generadas por la ejecución de LaZagne.exe</em>
+</div>
 
 
 
