@@ -12,3 +12,8 @@ Tines es una plataforma de SOAR (Security Orchestration, Automation, and Respons
 
 De esta forma la alerta de detección llegará a slack al canal de "alertas" como se muestra en la figura 2.
 
+<div style="text-align:center">
+  <img src="images/slack_alerta_lazagne_resaltado.png" alt="Canal #alertas de Slack con la alerta MyDFIR-Hacktool_LAZagne generada por LimaCharlie y sus datos resaltados en rojo" width="900"><br>
+  <em>Figura X. Alerta de LimaCharlie en Slack al detectar la herramienta LaZagne.</em>
+</div>
+
