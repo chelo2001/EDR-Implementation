@@ -1,8 +1,8 @@
-# Conexión de tines con slack
+## Conexión de tines con slack
 Tines es una plataforma de SOAR (Security Orchestration, Automation, and Response) y automatización de flujos de trabajo centrada en seguridad y operaciones. Su propósito principal es conectar distintas herramientas (como plataformas de telemetría/EDR, SIEM, correo, mensajería o ticketing) para que los procesos repetitivos o de respuesta a incidentes se ejecuten de forma coordinada, rápida y trazable. En este caso tines se utilizará para el recibimiento de alertas de detección del EDR y conexión con otros servicios como slack y correo electrónico para que dicha alerta llegue en forma de notificación. Para la conexión con slack (la cual es una plataforma de mensajería orientada principalmente a equiipos de trabajo) se debe crear primero una cuenta en slack. Luego de eso, se crea un nuevo canal llamado "alertas". Una vez hecho esto, se deben seguir los siguientes pasos.
 
 1. Entrar a https://api.slack.com/apps y pulsar **Create New App**, luego **From scratch**.
-2. Ponerle nombre (**Alertas LimaCharlie**) y elegir tu workspace.
+2. Ponerle nombre (**Alertas LimaCharlie**) y elegir el workspace.
 3. En **OAuth & Permissions**, sección **Bot Token Scopes**, agregar `chat:write`.
 4. Pulsar **Install to Workspace** y aceptar los permisos.
 5. Copiar el **Bot User OAuth Token** (`xoxb-...`).
@@ -17,3 +17,82 @@ De esta forma la alerta de detección llegará a slack al canal de "alertas" com
   <br>
   <em>Figura X. Alerta de LimaCharlie en Slack al detectar la herramienta LaZagne.</em>
 </p>
+
+
+
+## Conexión de tines con correo electrónico 
+Para la conexión de tines con el correo electrónico se realizó una conexión SMTP mediante los siguientes pasos.
+
+### Paso 1: Activar la verificación en 2 pasos en Google
+
+1. Entrar a https://myaccount.google.com/security.
+2. Activar **Verificación en 2 pasos**. Google solo permite crear contraseñas de aplicación si está activa.
+
+### Paso 2: Crear una contraseña de aplicación
+
+1. Entrar a https://myaccount.google.com/apppasswords.
+2. Crear una contraseña con un nombre descriptivo (por ejemplo, `"3B LimaCharlie"`).
+3. Copiar la contraseña de 16 caracteres. Google la muestra una sola vez.
+4. No compartirla por chat ni correo. Solo se pega en el conector.
+
+### Paso 3: Crear el conector Gmail (SMTP) en 3B
+
+1. En 3B, ir a **Conectores → Crear**, tipo **Gmail (SMTP)**.
+2. Completar:
+   * **Usuario:** la dirección de Gmail.
+   * **Contraseña:** la contraseña de aplicación del paso 2.
+   * **Nombre:** `Gmail`.
+   * **Nota:** `Envio de alertas limacharlie`.
+3. Guardar y ejecutar **Probar conexión**.
+
+El conector entrega estos valores al paso como variables de entorno:
+
+| Variable | Valor |
+| :--- | :--- |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_TLS` | `starttls` |
+| `SMTP_USERNAME` | dirección de Gmail |
+| `SMTP_PASSWORD` | contraseña de aplicación |
+
+### Paso 4: Compartir el conector con el espacio General
+
+1. Abrir el conector, pestaña **Acceso**.
+2. Agregar el espacio **General** con un rol que permita usarlo (por ejemplo, `Connector user`).
+
+> Sin este paso, el conector no se puede adjuntar a los pasos del workflow.
+
+### Paso 5: Adjuntar el conector a los pasos del workflow
+
+* **Notify Gmail:** envía el correo de cada alerta.
+* **Execute decision:** envía el correo con el resultado del aislamiento.
+
+### Paso 6: Configurar el envío en el paso Notify Gmail
+
+* Se agregó la dependencia `nodemailer` en `package.json`.
+* El script `Notify Gmail/script.ts`:
+  1. Recibe la respuesta del paso **LimaCharlie webhook**, que lo dispara mediante `links = ["Notify Slack", "Notify Gmail"]`.
+  2. Lee la alerta guardada en `/storage/limacharlie-events`.
+  3. Arma el correo:
+     * **Asunto:** `[LimaCharlie] <alerta> - <host>`
+     * **Cuerpo:** descripción, host, sensor, severidad, tipo de evento, fuente, hora, enlace a LimaCharlie, enlace a la consola de aislamiento e ID del evento.
+  4. Se conecta a `smtp.gmail.com:587` con `STARTTLS` usando las variables del conector y envía el correo.
+
+### Paso 7: Prueba
+
+* Se ejecutó **Notify Gmail** con un evento real de LimaCharlie (`eceefc24-c657-4687-8df6-e2228f947c52`).
+* **Resultado:** `emailed: true`. Gmail aceptó el mensaje y llegó al correo configurado en el conector. Si no aparece en la bandeja de entrada, revisar **Spam**.
+
+### Paso 8: Publicación
+
+* Se publicó con **Push live** (versión `"Gmail alert workflow"`, 3 de diciembre de 2026).
+* Luego se incorporó en la versión `"Human-approval-isolation"`, que también usa el conector desde **Execute decision**.
+
+### Flujo resultante
+
+```text
+LimaCharlie (Output webhook)
+   → 3B /limacharlie-webhook (guarda la alerta)
+   → Notify Gmail (nodemailer + conector Gmail SMTP)
+   → smtp.gmail.com:587 (STARTTLS)
+   → envío a correo configurado
