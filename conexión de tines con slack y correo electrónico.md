@@ -105,5 +105,7 @@ De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía
   <em>Figura X. Notificación por correo de la alerta de LimaCharlie al detectar LaZagne.</em>
 </p>
 
+## Procedimiento para ejecución de orden de aislamiento desde enlace en gmail
+Como se aprecia en la figura anterior, el correo viene con un enlace que dirige a un sitio web que permite aislar o no la máquina afectada por la herramienta simplemente presionando un botón, tal como se muestra en la figura 3. 
 
 
