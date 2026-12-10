@@ -35,7 +35,7 @@ Ejemplos de soluciones de esta categoría: LimaCharlie, CrowdStrike Falcon, Sent
 
 En este caso se implementará la solución EDR basada en la nube llamada "LimaCharlie", la cual se puede utilizar com EDR o SIEM.
 
-# Diagrama de flujo de trabajo
+# 🔀Diagrama de flujo de trabajo
 La figura 1 ilustra el diagrama de flujo que seguirá la solución al detectar una alerta.
 
 <div align="center">
