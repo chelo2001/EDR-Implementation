@@ -1,3 +1,93 @@
+
+# Integración LimaCharlie → 3B mediante webhook
+
+## Objetivo
+Que cada detección generada en LimaCharlie llegue automáticamente al workflow **limacharlie** de 3B (espacio *General*). Desde ahí se notifica a Slack (#alertas) y por correo.
+
+## Arquitectura
+
+```
+Regla D&R se dispara en el sensor
+   → LimaCharlie genera la detección
+   → Output webhook: POST https://general--tranquil-longan.3b.run/limacharlie-webhook
+        Header: Authorization: Bearer <API key de la cuenta de servicio>
+   → 3B valida la API key (si no es válida responde 401 y no ejecuta nada)
+   → Paso "LimaCharlie webhook": guarda la detección y responde 200
+   → Se activan los pasos "Notify Slack" y "Notify Gmail"
+```
+
+> **Dirección:** este webhook es solo de **entrada** (LimaCharlie → 3B).
+> El aislamiento de endpoints va en sentido contrario (3B → LimaCharlie) y usa un conector con una API key de LimaCharlie.
+
+---
+
+## Pasos realizados
+
+### 1. Crear el paso webhook en el workflow
+- Paso: **LimaCharlie webhook**
+- Ruta: `/limacharlie-webhook` (`route_type = "webhook"`)
+- Comportamiento del script:
+  - Acepta solo `POST`.
+  - Extrae el JSON del campo `data` (formato `application/x-www-form-urlencoded` de LimaCharlie) o acepta JSON directo.
+  - Guarda cada detección en el volumen `limacharlie-events/events/<fecha>/`.
+  - Responde `200 { "received": true, "id": "...", "file": "..." }`.
+  - Activa los pasos enlazados: `links = ["Notify Slack", "Notify Gmail"]`.
+
+### 2. Proteger la ruta
+- Se configuró `route_auth = "space"`: solo quien tiene una credencial válida del espacio **General** puede llamar a la ruta.
+- La ruta no es pública, así que LimaCharlie necesita una credencial para enviar las detecciones.
+
+### 3. Crear una cuenta de servicio en 3B
+- En **Settings → Members → Service accounts** se creó la cuenta **`limacharlie-webhook`**.
+- En esa cuenta se generó una **API key**.
+  - 3B la muestra **una sola vez**. Hay que copiarla y guardarla de forma segura.
+
+### 4. Dar acceso a la cuenta en el espacio General
+- Se agregó la cuenta como miembro del espacio **General** con el rol **Space viewer** (el rol más bajo).
+- Con ese rol puede llamar a la ruta, pero no puede editar ni publicar nada.
+
+### 5. Publicar el workflow
+- La ruta solo existe en producción después de publicar (**Push live**).
+- Se publicó la versión 4 ("Crear webhook limacharlie").
+
+### 6. Crear el Output en LimaCharlie
+En **Outputs → Add Output**, destino **Webhook**:
+
+| Campo | Valor |
+|---|---|
+| Stream | `detections` |
+| `dest_host` | `https://general--tranquil-longan.3b.run/limacharlie-webhook` |
+| `auth_header_name` | `Authorization` |
+| `auth_header_value` | `Bearer <API key de la cuenta de servicio>` (con un espacio después de "Bearer") |
+| `secret_key` | Cualquier valor. LimaCharlie lo exige, pero el webhook no lo valida. |
+
+### 7. Probar
+1. Generar una detección en LimaCharlie, o usar la opción de prueba del Output.
+2. En 3B, revisar las ejecuciones del paso **LimaCharlie webhook**:
+   - **200**: la detección llegó y quedó guardada.
+   - **401 / 403**: revisar que el header sea exactamente `Bearer <key>` y que la cuenta de servicio siga como *Space viewer* en General.
+
+---
+
+## Credenciales
+
+| Credencial | Dónde se guarda | Para qué sirve | Si se filtra |
+|---|---|---|---|
+| API key de la cuenta de servicio de 3B | Solo en el Output de LimaCharlie | Prueba que quien llama al webhook es LimaCharlie | Revocarla en *Service accounts*, crear una nueva y actualizarla en el Output |
+| `secret_key` / `lc-signature` | Output de LimaCharlie | LimaCharlie firma cada envío | El webhook guarda la firma pero no la verifica; la autenticación la hace 3B con la API key |
+
+---
+
+## Mantenimiento
+- **Rotar la API key:** crear una nueva en la cuenta de servicio, actualizar `auth_header_value` en el Output de LimaCharlie y revocar la anterior.
+- **Si no llegan alertas:** revisar las ejecuciones del paso *LimaCharlie webhook* en 3B y el estado del Output en LimaCharlie.
+- **Si la cuenta de servicio pierde acceso al espacio General,** el webhook responderá 401/403.
+
+
+
+
+
+
 ## Conexión de tines con slack
 Tines es una plataforma de SOAR (Security Orchestration, Automation, and Response) y automatización de flujos de trabajo centrada en seguridad y operaciones. Su propósito principal es conectar distintas herramientas (como plataformas de telemetría/EDR, SIEM, correo, mensajería o ticketing) para que los procesos repetitivos o de respuesta a incidentes se ejecuten de forma coordinada, rápida y trazable. En este caso tines se utilizará para el recibimiento de alertas de detección del EDR y conexión con otros servicios como slack y correo electrónico para que dicha alerta llegue en forma de notificación. Para la conexión con slack (la cual es una plataforma de mensajería orientada principalmente a equiipos de trabajo) se debe crear primero una cuenta en slack. Luego de eso, se crea un nuevo canal llamado "alertas". Una vez hecho esto, se deben seguir los siguientes pasos.
 
