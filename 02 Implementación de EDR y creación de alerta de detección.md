@@ -1,4 +1,4 @@
-# Implementación de EDR
+# 🛠️Implementación de EDR
 
 ## Inicialización del EDR
 Para implementar la solución de EDR de LimaCharlie, primero se debe ir a la siguiente URL <https://limacharlie.io> y registrarse con cualquiera de las opciones de registro. Una vez creada una cuenta, se debe iniciar sesión y crear una compañía para obtener acceso al EDR. Una vez dentro, se debería ver algo así.
@@ -39,7 +39,7 @@ Al hacer clic en dicha opción, se debe seleccionar el sistema operativo del end
 
 Una vez hecho esto, se tendría que poder ver el sensor en la lista de sensores y recibir correctamente los eventos generados en la máquina Windows.
 
-# Creación de regla de detección de uso de herramienta de hacking
+# 🕵️Creación de regla de detección de uso de herramienta de hacking
 
 ## Visualización de eventos generados por la herramienta
 En este caso, se utilizará una herramienta en el endpoint con el fin de simular un ciberataque. La herramienta seleccionada es [LaZagne](https://github.com/AlessandroZ/LaZagne), una aplicación de código abierto diseñada para recuperar credenciales almacenadas localmente en el sistema, cuyo código fuente y ejecutables pueden obtenerse desde su repositorio oficial en GitHub.
