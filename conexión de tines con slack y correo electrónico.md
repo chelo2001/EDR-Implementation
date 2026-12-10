@@ -117,7 +117,7 @@ Como se aprecia en la figura anterior, el correo viene con un enlace que dirige 
 Para que esto fuera posible, los pasos a seguir fueron los siguientes;
 
 1. **Generar una clave de API en LimaCharlie**
-   * Se crea en LimaCharlie, en **Gestión de acceso → REST API**, otorgando el permiso para enviar tareas a los sensores (`sensor.task`). Los permisos deben configurarse como se muestra en la Figura 4.
+   * Se crea en LimaCharlie, en **Gestión de acceso → REST API**, otorgando el permiso para enviar tareas a los sensores (`sensor.task`). Los permisos deben configurarse como se muestra en la Figura 4, lo cual permite que la página se comunique con LimaCharlie y se ejecuten acciones desde la aplicación web (como aislar la máquina)
 
 <p align="center">
   <img src="images/lc_api_key_permisos_resaltado.png" alt="Pantalla Crear clave de API con la lista de permisos de lectura y escritura resaltada en rojo" width="900">
@@ -138,3 +138,21 @@ Para que esto fuera posible, los pasos a seguir fueron los siguientes;
    * **Alerts API (`/limacharlie-alerts/api`):** Provee a la consola las alertas almacenadas.
    * **Decide alert (`/limacharlie-alerts/decide`):** Registra la decisión adoptada y se vincula con **Execute decision**.
    * **Execute decision:** Transmite la instrucción a LimaCharlie y notifica el resultado de la operación.
+
+Una vez realizado todos los pasos anteriores, se tiene el siguiente flujo de comunicación.
+```text
+Tu navegador (consola /limacharlie-alerts)
+   |
+   | 1. POST /limacharlie-alerts/decide  { id, isolate: true }
+   ▼
+3B: Decide alert — 2. guarda la decisión
+   |
+   | (enlace interno)
+   ▼
+3B: Execute decision — 3. POST [https://api.limacharlie.io/v1/](https://api.limacharlie.io/v1/)<sid>/isolation
+   |
+   | (el proxy de 3B agrega la API key del conector)
+   ▼
+LimaCharlie — 4. envía la orden al sensor ──▶ Endpoint aislado
+
+```
