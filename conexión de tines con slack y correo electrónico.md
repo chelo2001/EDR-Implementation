@@ -78,14 +78,6 @@ En **Outputs → Add Output**, destino **Webhook**:
 
 ---
 
-## Mantenimiento
-- **Rotar la API key:** crear una nueva en la cuenta de servicio, actualizar `auth_header_value` en el Output de LimaCharlie y revocar la anterior.
-- **Si no llegan alertas:** revisar las ejecuciones del paso *LimaCharlie webhook* en 3B y el estado del Output en LimaCharlie.
-- **Si la cuenta de servicio pierde acceso al espacio General,** el webhook responderá 401/403.
-
-
-
-
 
 
 ## Conexión de tines con slack
