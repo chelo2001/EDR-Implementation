@@ -1,5 +1,5 @@
 
-# Integración LimaCharlie → 3B mediante webhook
+# 🪝Integración LimaCharlie → 3B mediante webhook
 
 ## Objetivo
 Que cada detección generada en LimaCharlie llegue automáticamente al workflow **limacharlie** de 3B (espacio *General*). Desde ahí se notifica a Slack (#alertas) y por correo.
@@ -80,7 +80,7 @@ En **Outputs → Add Output**, destino **Webhook**:
 
 
 
-## Conexión de tines con slack
+# Conexión de tines con slack
 Tines es una plataforma de SOAR (Security Orchestration, Automation, and Response) y automatización de flujos de trabajo centrada en seguridad y operaciones. Su propósito principal es conectar distintas herramientas (como plataformas de telemetría/EDR, SIEM, correo, mensajería o ticketing) para que los procesos repetitivos o de respuesta a incidentes se ejecuten de forma coordinada, rápida y trazable. En este caso tines se utilizará para el recibimiento de alertas de detección del EDR y conexión con otros servicios como slack y correo electrónico para que dicha alerta llegue en forma de notificación. Para la conexión con slack (la cual es una plataforma de mensajería orientada principalmente a equiipos de trabajo) se debe crear primero una cuenta en slack. Luego de eso, se crea un nuevo canal llamado "alertas". Una vez hecho esto, se deben seguir los siguientes pasos.
 
 1. Entrar a https://api.slack.com/apps y pulsar **Create New App**, luego **From scratch**.
@@ -102,7 +102,7 @@ De esta forma la alerta de detección llegará a slack al canal de "alertas" com
 
 
 
-## Conexión de tines con correo electrónico 
+# Conexión de tines con correo electrónico 
 Para la conexión de tines con el correo electrónico se realizó una conexión SMTP mediante los siguientes pasos.
 
 ### Paso 1: Activar la verificación en 2 pasos en Google
@@ -187,7 +187,7 @@ De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía
   <em>Figura 2. Notificación por correo de la alerta de LimaCharlie al detectar LaZagne.</em>
 </p>
 
-## Procedimiento para ejecución de orden de aislamiento desde enlace en gmail
+# Procedimiento para ejecución de orden de aislamiento desde enlace en gmail
 Como se aprecia en la figura anterior, el correo viene con un enlace que dirige a un sitio web que permite aislar o no la máquina afectada por la herramienta simplemente presionando un botón, tal como se muestra en la figura 3. 
 
 <p align="center">
