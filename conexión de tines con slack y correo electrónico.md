@@ -118,8 +118,11 @@ Para que esto fuera posible, los pasos a seguir fueron los siguientes;
 
 1. **Generar una clave de API en LimaCharlie**
    * Se crea en LimaCharlie, en **Gestión de acceso → REST API**, otorgando el permiso para enviar tareas a los sensores (`sensor.task`). los permisos deben configurarse como se muestra en la figura 4.
-
-
+   <p align="center">
+  <img src="images/lc_api_key_permisos_resaltado.png" alt="Pantalla Crear clave de API con la lista de permisos de lectura y escritura resaltada en rojo" width="900">
+  <br>
+  <em>Figura X. Creación de la clave de API y selección de permisos de lectura y escritura.</em>
+</p>
    * Constituye la única configuración realizada en LimaCharlie para el aislamiento; no se crearon *Outputs*, reglas ni *webhooks* adicionales.
    * No se dispone del registro exacto de este paso, dado que se ejecutó fuera de 3B.
 
