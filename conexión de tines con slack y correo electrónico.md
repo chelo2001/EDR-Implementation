@@ -96,3 +96,6 @@ LimaCharlie (Output webhook)
    → Notify Gmail (nodemailer + conector Gmail SMTP)
    → smtp.gmail.com:587 (STARTTLS)
    → envío a correo configurado
+
+## dwedw
+
