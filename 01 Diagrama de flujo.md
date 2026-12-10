@@ -1,5 +1,5 @@
 
-# Introducción a EDR (Endpoint Detection and Response)
+# 🚨Introducción a EDR (Endpoint Detection and Response)
 
 **EDR** es una categoría de herramientas de seguridad que vigila de forma continua los *endpoints* (computadores, servidores, notebooks y, en algunos casos, dispositivos móviles) para detectar actividad maliciosa y permitir responder a ella rápidamente.
 
