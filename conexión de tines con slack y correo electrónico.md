@@ -108,4 +108,31 @@ De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía
 ## Procedimiento para ejecución de orden de aislamiento desde enlace en gmail
 Como se aprecia en la figura anterior, el correo viene con un enlace que dirige a un sitio web que permite aislar o no la máquina afectada por la herramienta simplemente presionando un botón, tal como se muestra en la figura 3. 
 
+<p align="center">
+  <img src="consola_alertas_resaltado.png" alt="Consola Alertas LimaCharlie con la alerta MyDFIR-Hacktool_LAZagne pendiente y los botones para decidir si aislar la máquina" width="900">
+  <br>
+  <em>Figura X. Consola de alertas para decidir el aislamiento del equipo.</em>
+</p>
+
+Para que esto fuera posible, los pasos a seguir fueron los siguientes;
+
+1. **Generar una clave de API en LimaCharlie**
+   * Se crea en LimaCharlie, en **Gestión de acceso → REST API**, otorgando el permiso para enviar tareas a los sensores (`sensor.task`). los permisos deben configurarse como se muestra en la figura 4.
+
+
+   * Constituye la única configuración realizada en LimaCharlie para el aislamiento; no se crearon *Outputs*, reglas ni *webhooks* adicionales.
+   * No se dispone del registro exacto de este paso, dado que se ejecutó fuera de 3B.
+
+1. **Registrar la credencial en 3B mediante el conector `LimaCharlie-alert-isolate`**
+   * Se configuró el 4 de diciembre utilizando el *OID* de la organización y la clave de API, verificándose con una prueba de conexión exitosa.
+   * Su uso está restringido a URL que comiencen con `https://api.limacharlie.io/`.
+   * Se encuentra compartido con el espacio **General** y adjunto al paso **Execute decision**.
+
+2. **Implementar los componentes del flujo de trabajo (versión `"Human-approval-isolation"`)**
+   * **Notify Slack y Notify Gmail:** Se incorporó el enlace `"¿Aislar la máquina? Decidir aquí"`.
+   * **Alert console (`/limacharlie-alerts`):** Interfaz web con los controles **Sí, aislar** y **No aislar**.
+   * **Alerts API (`/limacharlie-alerts/api`):** Provee a la consola las alertas almacenadas.
+   * **Decide alert (`/limacharlie-alerts/decide`):** Registra la decisión adoptada y se vincula con **Execute decision**.
+   * **Execute decision:** Transmite la instrucción a LimaCharlie y notifica el resultado de la operación.
+
 
