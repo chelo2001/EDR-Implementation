@@ -96,6 +96,8 @@ LimaCharlie (Output webhook)
    → Notify Gmail (nodemailer + conector Gmail SMTP)
    → smtp.gmail.com:587 (STARTTLS)
    → envío a correo configurado
+```
+De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía un correo con el nombre de la alerta e información de esta misma tal como se muestra en la figura 3.
 
-## dwedw
+
 
