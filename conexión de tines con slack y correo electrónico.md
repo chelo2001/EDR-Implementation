@@ -99,5 +99,11 @@ LimaCharlie (Output webhook)
 ```
 De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía un correo con el nombre de la alerta e información de esta misma tal como se muestra en la figura 3.
 
+<p align="center">
+  <img src="images/gmail_alerta_lazagne_resaltado.png" alt="Correo de Gmail con la alerta MyDFIR-Hacktool_LAZagne enviada desde LimaCharlie, con los datos del evento resaltados en rojo" width="900">
+  <br>
+  <em>Figura X. Notificación por correo de la alerta de LimaCharlie al detectar LaZagne.</em>
+</p>
+
 
 
