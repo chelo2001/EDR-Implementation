@@ -92,12 +92,12 @@ Tines es una plataforma de SOAR (Security Orchestration, Automation, and Respons
 7. En Slack, invitar el bot al canal: en `#alertas`, escribir `/invite @Alertas LimaCharlie`. Sin esto, Slack responde `not_in_channel`.
 8. Copiar el ID del canal (en `#alertas`: clic en el nombre del canal, el ID aparece al final).
 
-De esta forma la alerta de detección llegará a slack al canal de "alertas" como se muestra en la figura 2.
+De esta forma la alerta de detección llegará a slack al canal de "alertas" como se muestra en la Figura 1.
 
 <p align="center">
   <img src="images/slack_alerta_lazagne_resaltado.png" alt="Canal #alertas de Slack con la alerta MyDFIR-Hacktool_LAZagne generada por LimaCharlie y sus datos resaltados en rojo" width="900">
   <br>
-  <em>Figura X. Alerta de LimaCharlie en Slack al detectar la herramienta LaZagne.</em>
+  <em>Figura 1. Alerta de LimaCharlie en Slack al detectar la herramienta LaZagne.</em>
 </p>
 
 
@@ -179,12 +179,12 @@ LimaCharlie (Output webhook)
    → smtp.gmail.com:587 (STARTTLS)
    → envío a correo configurado
 ```
-De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía un correo con el nombre de la alerta e información de esta misma tal como se muestra en la figura 3.
+De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía un correo con el nombre de la alerta e información de esta misma tal como se muestra en la figura 2.
 
 <p align="center">
   <img src="images/gmail_alerta_lazagne_resaltado.png" alt="Correo de Gmail con la alerta MyDFIR-Hacktool_LAZagne enviada desde LimaCharlie, con los datos del evento resaltados en rojo" width="900">
   <br>
-  <em>Figura X. Notificación por correo de la alerta de LimaCharlie al detectar LaZagne.</em>
+  <em>Figura 2. Notificación por correo de la alerta de LimaCharlie al detectar LaZagne.</em>
 </p>
 
 ## Procedimiento para ejecución de orden de aislamiento desde enlace en gmail
@@ -193,7 +193,7 @@ Como se aprecia en la figura anterior, el correo viene con un enlace que dirige 
 <p align="center">
   <img src="consola_alertas_resaltado.png" alt="Consola Alertas LimaCharlie con la alerta MyDFIR-Hacktool_LAZagne pendiente y los botones para decidir si aislar la máquina" width="900">
   <br>
-  <em>Figura X. Consola de alertas para decidir el aislamiento del equipo.</em>
+  <em>Figura 3. Consola de alertas para decidir el aislamiento del equipo.</em>
 </p>
 
 Para que esto fuera posible, los pasos a seguir fueron los siguientes;
