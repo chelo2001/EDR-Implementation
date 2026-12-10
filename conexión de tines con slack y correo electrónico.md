@@ -243,5 +243,5 @@ Ahora, al hacer click en el botón de aislar la máquina, se puede verificar si 
 <p align="center">
   <img src="images/ping_google_ipv6.png" alt="Consola de PowerShell con el comando ping google.com que falla con Error general y 100% de paquetes perdidos" width="700">
   <br>
-  <em>Figura X. Prueba de conectividad con ping a google.com.</em>
+  <em>Figura 5. Prueba de conectividad con ping a google.com.</em>
 </p>
