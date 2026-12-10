@@ -191,7 +191,7 @@ De esta forma, al ejecutar la herramienta "LAZagne", la herramienta tines envía
 Como se aprecia en la figura anterior, el correo viene con un enlace que dirige a un sitio web que permite aislar o no la máquina afectada por la herramienta simplemente presionando un botón, tal como se muestra en la figura 3. 
 
 <p align="center">
-  <img src="consola_alertas_resaltado.png" alt="Consola Alertas LimaCharlie con la alerta MyDFIR-Hacktool_LAZagne pendiente y los botones para decidir si aislar la máquina" width="900">
+  <img src="images/consola_alertas_resaltado.png" alt="Consola Alertas LimaCharlie con la alerta MyDFIR-Hacktool_LAZagne pendiente y los botones para decidir si aislar la máquina" width="900">
   <br>
   <em>Figura 3. Consola de alertas para decidir el aislamiento del equipo.</em>
 </p>
